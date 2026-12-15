@@ -1,0 +1,11 @@
+psql_data
+*.log
+node_modules/
+frontend/dist/
+frontend/.astro/
+backend/.venv/
+.venv/
+playwright-report/
+test-results/
+__pycache__/
+*.py[cod]

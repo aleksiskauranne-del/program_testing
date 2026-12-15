@@ -1,0 +1,14 @@
+{
+  "name": "swt-todo-list-practical-project",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reproducible API and end-to-end tests for swt-todo-list-app",
+  "scripts": {
+    "test:api": "playwright test --config=backend/api-tests/playwright.config.ts",
+    "test:e2e": "playwright test --config=playwright.config.ts",
+    "test:e2e:smoke": "playwright test --config=playwright.config.ts --grep \"@smoke\""
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1"
+  }
+}
