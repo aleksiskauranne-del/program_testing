@@ -1,8 +1,10 @@
-# End-to-end tests
+# API tests
 
-The Playwright tests exercise registration, login/logout, list and task
-management, cloning, sharing, and shared-list access through the real browser
-interface.
+These tests send HTTP requests to the actual FastAPI application using
+Playwright's `APIRequestContext`. They cover registration, authentication,
+todo-list and todo-item operations, authorization boundaries, sharing, and
+cloning. The API tests do not import a mock Express app or accept multiple
+success/failure status codes as equivalent outcomes.
 
 ## Prerequisites
 
@@ -11,33 +13,18 @@ interface.
 
 ## Run locally
 
-From the project root:
+From the project root, install test dependencies and start the application:
 
 ```powershell
 npm ci
-npx playwright install chromium
 docker compose -f compose.dev.yml up --build -d
 ```
 
-Wait for `http://localhost:4321/login` and then run the full suite:
+Wait for `http://localhost:4322/docs`, then run:
 
 ```powershell
-npm run test:e2e
+npm run test:api
 ```
 
-Run only the CI smoke selection:
-
-```powershell
-npm run test:e2e:smoke
-```
-
-For a visible browser, use:
-
-```powershell
-npm run test:e2e -- --headed
-```
-
-Stop the application with `docker compose -f compose.dev.yml down`.
-`E2E_BASE_URL` can override the frontend URL (default
-`http://localhost:4321`); API setup uses `API_BASE_URL` (default
-`http://localhost:4322`).
+To use a different backend URL, set `API_BASE_URL` before running the test
+command. Stop the services with `docker compose -f compose.dev.yml down`.

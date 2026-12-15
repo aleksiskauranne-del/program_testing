@@ -1,25 +1,30 @@
-FROM node:22.21.0-alpine3.21
+# build stage
+FROM python:3.12-alpine AS builder
+
+WORKDIR /srv
+
+ENV POETRY_NO_INTERACTION=1 \
+    POETRY_VIRTUALENVS_IN_PROJECT=1 \
+    POETRY_VIRTUALENVS_CREATE=1 \
+    POETRY_CACHE_DIR=/tmp/poetry_cache
+
+RUN pip install poetry==2.1.3
+
+COPY pyproject.toml poetry.lock ./
+
+RUN poetry install --no-root && rm -rf $POETRY_CACHE_DIR
+
+# runtime 
+FROM python:3.12-alpine AS runtime
 
 WORKDIR /app
 
-ENV PATH /app/node_modules/.bin:$PATH
+ENV VIRTUAL_ENV=/srv/.venv \
+    PATH="/srv/.venv/bin:$PATH" \
+    PYTHONPATH="/app/src"
 
-# Install dependencies
-
-RUN npm install --global serve
-
-COPY *.json ./
-COPY *.mjs ./
-
-RUN npm ci
-
-# Copy source files and build
+COPY --from=builder ${VIRTUAL_ENV} ${VIRTUAL_ENV}
 
 COPY src ./src
-COPY public ./public
 
-RUN npm run build
-
-ENV NODE_ENV production
-
-CMD ["serve", "./dist/"]
+CMD ["fastapi", "run", "src/main.py", "--port", "8000"]
